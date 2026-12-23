@@ -1,0 +1,157 @@
+{
+  "reviewed": "2026-12-23",
+  "references": {
+    "policy": {
+      "publisher": "Anthropic",
+      "label": "Expanding our safeguards on AI research · Dec 18",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    "launch": {
+      "publisher": "Anthropic",
+      "label": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 · Dec 21",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "mint": {
+      "publisher": "Mint",
+      "label": "Claude faces boycott calls among AI researchers · Dec 21",
+      "url": "https://www.livemint.com/ai/anthropics-claude-faces-boycott-calls-what-has-triggered-backlash-among-ai-researchers-controversy-explained-11797865910980.html"
+    },
+    "insider": {
+      "publisher": "Business Insider",
+      "label": "Why some users are boycotting Claude · Dec 21",
+      "url": "https://www.businessinsider.com/internet-hellbent-boycotting-claude-anthropic-restricting-ai-model-development-i2026-12"
+    },
+    "reuters": {
+      "publisher": "Reuters",
+      "label": "Anthropic expands Claude safeguards on AI research · Dec 19",
+      "url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/"
+    },
+    "pilot": {
+      "publisher": "Anthropic",
+      "label": "14-day capabilities research policy for Model 8 · December",
+      "url": "https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf"
+    },
+    "consumer": {
+      "publisher": "Anthropic",
+      "label": "Consumer terms · Reviewed Dec 23",
+      "url": "https://www.anthropic.com/legal/consumer-terms"
+    },
+    "commercial": {
+      "publisher": "Anthropic",
+      "label": "Commercial terms · Reviewed Dec 23",
+      "url": "https://www.anthropic.com/legal/commercial-terms"
+    }
+  },
+  "tasks": [
+    {
+      "id": "pretrain",
+      "title": "LLM pretraining research",
+      "category": "Restricted",
+      "body": "During pretraining, a language model learns patterns from a large dataset. The Opus 5.6 filter covers research on training data, tokenizers, architectures, optimizers and scaling, including small models. Claude apps display a fallback notice. API developers can opt into fallback.",
+      "source": "launch"
+    },
+    {
+      "id": "tune",
+      "title": "Fine-tuning and reinforcement learning",
+      "category": "Outside scope",
+      "body": "Adapting an existing model to a task or training it from feedback falls outside the stated target. A mixed project can still trigger a switch if it also involves pretraining.",
+      "source": "launch"
+    },
+    {
+      "id": "gpu",
+      "title": "GPU kernels and model architecture",
+      "category": "Conditional",
+      "body": "Most kernel work on standard accelerators falls outside the filter. Work on certain nonstandard chips faces separate controls. Both 5.6 models have training limits for kernel writing. Architecture research for pretraining can also trigger a model switch on Opus.",
+      "source": "launch"
+    },
+    {
+      "id": "code",
+      "title": "Everyday coding and traditional ML",
+      "category": "Outside scope",
+      "body": "Building a web app, tuning a recommendation system or training a fraud detector falls outside this safeguard. Anthropic acknowledges that unrelated work can still get caught.",
+      "source": "launch"
+    },
+    {
+      "id": "safety",
+      "title": "AI safety research",
+      "category": "Conditional",
+      "body": "Evaluating an existing model for bias is outside the stated target. Changing its pretraining recipe to study safety can trigger a fallback, even when the goal is safer behavior.",
+      "source": "launch"
+    }
+  ],
+  "events": [
+    {
+      "date": "June 2026",
+      "title": "An invisible intervention",
+      "body": "Anthropic says an earlier safeguard reduced answer quality without notifying users. It later made the switch to an older model visible. Co-founder Sam McCandlish acknowledged that the initial silence was a mistake.",
+      "source": "policy"
+    },
+    {
+      "date": "November 2026",
+      "title": "Changes during training",
+      "body": "With Fable 5.2, Anthropic disclosed changes to what public models learn. These limits apply even when a request passes every filter. The company says it found little difference in general coding in its internal tests.",
+      "source": "policy"
+    },
+    {
+      "date": "Dec 18, 2026",
+      "title": "Anthropic announces the restriction",
+      "body": "McCandlish outlined the pretraining filter and confirmed the internal exemption. He said future models could extend restrictions to reinforcement learning.",
+      "source": "policy"
+    },
+    {
+      "date": "Dec 19, 2026",
+      "title": "The scope becomes clearer",
+      "body": "Reuters reported that the new restriction applies to pretraining research. The distinction matters for developers who use Claude to integrate existing models into products.",
+      "source": "reuters"
+    },
+    {
+      "date": "Dec 21, 2026",
+      "title": "Opus 5.6 goes live",
+      "body": "The release confirmed a visible switch to Opus 5.5 for flagged requests. Anthropic distinguished the Opus-only classifier from training changes shared with Sonnet 5.6.",
+      "source": "launch"
+    },
+    {
+      "date": "Dec 21, 2026",
+      "title": "Boycott calls spread",
+      "body": "Some subscribers posted screenshots of cancellations. Those posts document objections, but provide no reliable measure of total cancellations or lost revenue.",
+      "source": "insider"
+    }
+  ],
+  "argumentsList": [
+    {
+      "title": "What does a subscription permit?",
+      "body": "The consumer terms restrict development of competing products and services, including work on AI models. The classifier asks a different question about the task itself. It can flag an academic pretraining experiment even if the researcher has no product to sell.",
+      "source": "consumer"
+    },
+    {
+      "title": "What changes for API customers?",
+      "body": "Section D.4 of the commercial terms covers competing products, including training competing models. API developers can opt into model fallback. A successful request alone does not establish permission under a customer’s agreement.",
+      "source": "commercial"
+    },
+    {
+      "title": "Why Anthropic wants limits",
+      "body": "A better algorithm can cut the hardware needed to train a model. Three independent improvements that each halve compute could reduce the total to one eighth. Anthropic argues that published techniques spread quickly, could help labs build models without safeguards and could erode the US lead over China.",
+      "source": "policy"
+    },
+    {
+      "title": "Why researchers object",
+      "body": "Hugging Face CEO Clem Delangue warned that restricting outside research could concentrate power. A small lab seeking cheaper training faces a limit that Anthropic’s own team avoids. Critics see a competitive advantage even if the safety rationale is sincere.",
+      "source": "mint"
+    },
+    {
+      "title": "The company’s response",
+      "body": "Anthropic says it can secure internal discoveries and pause deployment. It says it delayed its next major pretraining run by at least six weeks, is testing internal deployment delays and supports industry-wide rules. A delay still leaves its researchers with different tools.",
+      "source": "launch"
+    },
+    {
+      "title": "How the internal pilot worked",
+      "body": "An internal document for a model called Model 8 describes a 14-day waiting period for work on future model capabilities. An executive could lift it early. A time limit on internal research leaves a different set of choices from a filter on every public request.",
+      "source": "pilot"
+    },
+    {
+      "title": "What remains uncertain",
+      "body": "An overall session estimate says little about how often a pretraining researcher will be interrupted. A switch also changes the model midway through an experiment. For reproducible results, record the model that actually answered and any fallback notice.",
+      "source": "launch"
+    }
+  ]
+}

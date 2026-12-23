@@ -12,10 +12,14 @@
 
 What happens when the AI model you chose hands your research question to an older one?
 
-**Faultline** is an independent guide by Rae ARK to Anthropic’s December 2026 research restrictions. Filter six common tasks, follow the policy timeline, and compare the company’s rationale with researchers’ objections.
+**Faultline** is an independent guide by Rae ARK to Anthropic’s December 2026 research restrictions. Compare two models in the interactive routing diagram, filter five common tasks, follow the policy timeline, and compare the company’s rationale with researchers’ objections.
 
 > [!NOTE]
 > This edition covers information available on **23 December 2026**. The report stays fixed until a new edition is published.
+
+## Follow a request
+
+Choose a starting model and a task. Select the classifier label to inspect the decision, then switch from pretraining to fine-tuning. The illustration models the December policy. No prompt is sent to Anthropic.
 
 ## What changed?
 
@@ -49,6 +53,8 @@ Open the local address printed in the terminal. To publish your own copy, follow
 
 <details>
 <summary><strong>Where do I start as a contributor?</strong></summary>
+
+- [Update notes](docs/changes.md)
 
 - [Project map and local development](docs/development.md)
 - [Android builds and signing](docs/android.md)

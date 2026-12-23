@@ -7,3 +7,5 @@ Independent publication by Rae ARK. The report references Anthropic and Claude f
 - [Inter variable font](../public/licenses/inter.txt)
 
 The package lock and Android Gradle files identify dependency versions. The corresponding third-party licenses remain in effect.
+
+[Archivo Narrow](../public/licenses/archivo.txt) is bundled locally under the SIL Open Font License.

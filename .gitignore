@@ -7,3 +7,6 @@ dist
 *.properties.local
 *.apk
 *.aab
+
+test-results/
+playwright-report/

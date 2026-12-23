@@ -17,6 +17,8 @@ On Windows use gradlew.bat. Alternatively run `npx cap open android` at the proj
 
 The Android Gradle plugin generates the standard debug keystore in your Android user directory on first use. Debug builds use `io.raeark.faultline.debug`. Release builds use `io.raeark.faultline`. Fresh CI runners may use different debug certificates. If an update fails with a signature mismatch, uninstall the previous test copy first. This removes its local data.
 
+To update test installs across trusted main builds, optionally set the repository secret `DEBUG_KEYSTORE_BASE64` to a Base64 copy of a standard Android debug keystore. Use a development identity exclusively for testing. Pull requests use a fresh runner key. Never reuse the upload or release key for debug builds.
+
 ## Set up a signed release
 
 Choose a permanent application ID before your first distribution. Protect release tags and configure required reviewers for the **android-release** GitHub environment. Only approve trusted commits. Keep an encrypted backup of the upload key and credentials outside Git.
@@ -50,6 +52,6 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The workflow removes the leading v and uses the release workflow run number plus one as versionCode. Preserve monotonically increasing codes when migrating workflows. It verifies signatures and publishes an APK, AAB and SHA256SUMS. Store submission remains separate. If Play App Signing uses a different distribution key, a sideloaded APK cannot update a Play installation signed by that key.
+The workflow removes the leading v and derives versionCode from major × 1,000,000 + minor × 1,000 + patch. Minor and patch must each be below 1,000. Verify the new code exceeds the highest code already published. Preserve monotonically increasing codes when migrating workflows. It verifies signatures and publishes an APK, AAB, an npm CycloneDX inventory and SHA256SUMS. Store submission remains separate. If Play App Signing uses a different distribution key, a sideloaded APK cannot update a Play installation signed by that key.
 
 See [Android signing](https://developer.android.com/studio/publish/app-signing).
