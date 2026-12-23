@@ -1,0 +1,73 @@
+name: Android release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    environment: android-release
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0" "build-tools;37.0.0" "platform-tools"
+      - run: npm ci
+      - run: npm run android
+      - run: chmod +x android/gradlew
+      - name: Sign and verify APK and bundle
+        working-directory: android
+        env:
+          STORE_BASE64: ${{ secrets.RELEASE_STORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          : "${STORE_BASE64:?}" "${RELEASE_STORE_PASSWORD:?}" "${RELEASE_KEY_PASSWORD:?}" "${RELEASE_KEY_ALIAS:?}"
+          umask 077
+          export RELEASE_STORE_FILE="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$RELEASE_STORE_FILE"' EXIT
+          printf '%s' "$STORE_BASE64" | base64 --decode > "$RELEASE_STORE_FILE"
+          unset STORE_BASE64
+          export VERSION_NAME="${GITHUB_REF_NAME#v}"
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          ./gradlew --no-daemon assembleRelease bundleRelease
+          mkdir -p ../out
+          cp app/build/outputs/apk/release/app-release.apk "../out/Faultline-$VERSION_NAME.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "../out/Faultline-$VERSION_NAME.aab"
+          cd ../out
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs *.apk
+          jarsigner -verify -verbose -certs *.aab > "$RUNNER_TEMP/check.txt"
+          grep -F 'jar verified.' "$RUNNER_TEMP/check.txt"
+          sha256sum *.apk *.aab > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed
+          path: out/
+          if-no-files-found: error
+  publish:
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: signed
+          path: out
+      - name: Publish signed binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
